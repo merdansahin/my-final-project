@@ -1,12 +1,3 @@
-/**
- * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
- * @version v0.0.1
- *
- */
-
 import { Empty, Result, Skeleton } from 'antd';
 import axios from 'axios';
 import getConfig from 'next/config';
@@ -75,19 +66,21 @@ export async function getServerSideProps() {
   try {
     // Fetch data from the server-side API
     const response = await axios.get(`${publicRuntimeConfig.API_BASE_URL}/api/v1/all-rooms-list`);
-    const rooms = response?.data?.result;
+    const rooms = response?.data?.result || null;
 
     return {
       props: {
-        rooms,
+        rooms: JSON.parse(JSON.stringify(rooms)),
         error: null
       }
     };
   } catch (err) {
     return {
       props: {
-        rooms: null,
-        error: err?.data
+        rooms: [],
+        error: {
+          message: err?.respons?.data?.message || err?.message || 'Connection Error'
+        }
       }
     };
   }

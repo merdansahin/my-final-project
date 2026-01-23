@@ -1,12 +1,3 @@
-/**
- * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
- * @version v0.0.1
- *
- */
-
 import { ExclamationCircleFilled, SortAscendingOutlined, SortDescendingOutlined } from '@ant-design/icons';
 import {
   Button, Modal, Rate, Result, Space, Table, Tag, Tooltip
@@ -25,10 +16,13 @@ const { confirm } = Modal;
 function BookingHistory() {
   const [fetchAgain, setFetchAgain] = useState(false);
   const [filter, setFilter] = useState({
-    page: 1, limit: 10, sort: 'desc'
+    page: 1,
+    limit: 10,
+    sort: 'desc'
   });
   const [addReviewModal, setAddReviewModal] = useState({
-    open: false, bookingId: null
+    open: false,
+    bookingId: null
   });
 
   // fetch user booking history API data
@@ -40,24 +34,28 @@ function BookingHistory() {
       // title: 'SEND EMAIL VERIFICATION LINK',
       icon: <ExclamationCircleFilled />,
       content: 'Are you sure cancel your room booking order?',
-      onOk() {
-        return new Promise((resolve, reject) => {
-          ApiService.put(`/api/v1/cancel-booking-order/${id}`)
-            .then((res) => {
-              if (res?.result_code === 0) {
-                notificationWithIcon('success', 'SUCCESS', res?.result?.message || 'Booking order cancel successful');
-                setFetchAgain(!fetchAgain);
-                resolve();
-              } else {
-                notificationWithIcon('error', 'ERROR', 'Sorry! Something went wrong. App server error');
+      async onOk() {
+        try {
+          return await new Promise((resolve, reject) => {
+            ApiService.put(`/api/v1/cancel-booking-order/${id}`)
+              .then((res) => {
+                if (res?.result_code === 0) {
+                  notificationWithIcon('success', 'SUCCESS', res?.result?.message || 'Booking order cancel successful');
+                  setFetchAgain(!fetchAgain);
+                  resolve();
+                } else {
+                  notificationWithIcon('error', 'ERROR', 'Sorry! Something went wrong. App server error');
+                  reject();
+                }
+              })
+              .catch((err) => {
+                notificationWithIcon('error', 'ERROR', err?.response?.data?.result?.error?.message || err?.response?.data?.result?.error || 'Sorry! Something went wrong. App server error');
                 reject();
-              }
-            })
-            .catch((err) => {
-              notificationWithIcon('error', 'ERROR', err?.response?.data?.result?.error?.message || err?.response?.data?.result?.error || 'Sorry! Something went wrong. App server error');
-              reject();
-            });
-        }).catch(() => notificationWithIcon('error', 'ERROR', 'Oops errors!'));
+              });
+          });
+        } catch {
+          return notificationWithIcon('error', 'ERROR', 'Oops errors!');
+        }
       }
     });
   };
@@ -70,14 +68,7 @@ function BookingHistory() {
           subTitle={error}
           status='500'
           extra={(
-            <Button
-              className='gradient-primary-btn'
-              onClick={() => setFetchAgain(!fetchAgain)}
-              type='primary'
-              size='large'
-              loading={loading}
-              disabled={loading}
-            >
+            <Button className='gradient-primary-btn' onClick={() => setFetchAgain(!fetchAgain)} type='primary' size='large' loading={loading} disabled={loading}>
               Try to Again
             </Button>
           )}
@@ -91,17 +82,11 @@ function BookingHistory() {
               title: (
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   Booking Dates
-                  {filter.sort === 'asce'
-                    ? (<SortAscendingOutlined />)
-                    : (<SortDescendingOutlined />)}
+                  {filter.sort === 'asce' ? <SortAscendingOutlined /> : <SortDescendingOutlined />}
                 </div>
               ),
               dataIndex: 'booking_dates',
-              render: (data) => (
-                arrayToCommaSeparatedText(data?.map(
-                  (date) => (date.split('T')[0])
-                ))
-              ),
+              render: (data) => arrayToCommaSeparatedText(data?.map((date) => date.split('T')[0])),
               sorter: true,
               sortOrder: filter.sort,
               align: 'left'
@@ -112,11 +97,7 @@ function BookingHistory() {
               dataIndex: 'room',
               render: (data) => (
                 <Link href={`/rooms/${data?.room_slug}`} target='_blank'>
-                  <Button
-                    className='btn-primary'
-                    size='large'
-                    type='link'
-                  >
+                  <Button className='btn-primary' size='large' type='link'>
                     {data?.room_name || 'N/A'}
                   </Button>
                 </Link>
@@ -127,11 +108,7 @@ function BookingHistory() {
               key: 3,
               title: 'Booking Status',
               dataIndex: 'booking_status',
-              render: (data) => (
-                <Tag color={bookingStatusAsResponse(data).color}>
-                  {bookingStatusAsResponse(data).level}
-                </Tag>
-              ),
+              render: (data) => <Tag color={bookingStatusAsResponse(data).color}>{bookingStatusAsResponse(data).level}</Tag>,
               align: 'center'
             },
             {
@@ -139,16 +116,8 @@ function BookingHistory() {
               title: 'Review & Ratting',
               dataIndex: 'reviews',
               render: (data) => (
-                <Tooltip
-                  title={data?.message}
-                  placement='top'
-                  trigger='hover'
-                >
-                  <span>
-                    {data ? (
-                      <Rate value={data?.rating} disabled />
-                    ) : 'N/A'}
-                  </span>
+                <Tooltip title={data?.message} placement='top' trigger='hover'>
+                  <span>{data ? <Rate value={data?.rating} disabled /> : 'N/A'}</span>
                 </Tooltip>
               ),
               align: 'center'
@@ -160,26 +129,13 @@ function BookingHistory() {
               render: (_, record) => (
                 <Space size='middle'>
                   {record?.booking_status === 'pending' && (
-                    <Button
-                      className='w-[85px]'
-                      type='default'
-                      size='middle'
-                      danger
-                      onClick={() => handleCancelBookingOrder(record?.id)}
-                    >
+                    <Button className='w-[85px]' type='default' size='middle' danger onClick={() => handleCancelBookingOrder(record?.id)}>
                       Cancel Booking
                     </Button>
                   )}
 
                   {record?.booking_status === 'in-reviews' && (
-                    <Button
-                      className='w-[85px]'
-                      type='primary'
-                      size='middle'
-                      onClick={() => setAddReviewModal(
-                        (prevState) => ({ ...prevState, open: true, bookingId: record?.id })
-                      )}
-                    >
+                    <Button className='w-[85px]' type='primary' size='middle' onClick={() => setAddReviewModal((prevState) => ({ ...prevState, open: true, bookingId: record?.id }))}>
                       To Reviews
                     </Button>
                   )}
@@ -188,7 +144,8 @@ function BookingHistory() {
                 </Space>
               ),
               align: 'center'
-            }
+              // eslint-disable-next-line comma-dangle
+            },
           ]}
           dataSource={response?.data?.rows}
           pagination={{
@@ -208,9 +165,7 @@ function BookingHistory() {
           }}
           // sort
           sortDirections={['asce', 'desc']}
-          onChange={(_, __, sorter) => setFilter(
-            (prevSate) => ({ ...prevSate, sort: sorter?.order || 'asce' })
-          )}
+          onChange={(_, __, sorter) => setFilter((prevSate) => ({ ...prevSate, sort: sorter?.order || 'asce' }))}
           showSorterTooltip={false}
           loading={loading}
           rowKey='id'
@@ -219,13 +174,7 @@ function BookingHistory() {
       )}
 
       {/* to review add modal component */}
-      {addReviewModal?.open && (
-        <ReviewAddModal
-          addReviewModal={addReviewModal}
-          setAddReviewModal={setAddReviewModal}
-          setFetchAgain={setFetchAgain}
-        />
-      )}
+      {addReviewModal?.open && <ReviewAddModal addReviewModal={addReviewModal} setAddReviewModal={setAddReviewModal} setFetchAgain={setFetchAgain} />}
     </>
   );
 }

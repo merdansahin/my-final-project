@@ -1,12 +1,3 @@
-/**
- * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
- * @version v0.0.1
- *
- */
-
 import { Empty, Result, Skeleton } from 'antd';
 import axios from 'axios';
 import getConfig from 'next/config';
@@ -24,10 +15,7 @@ function Home(props) {
   return (
     <MainLayout title='Beach Resort ― Home'>
       <Hero>
-        <Banner
-          title='luxurious rooms'
-          subtitle='deluxe rooms starting at $299'
-        >
+        <Banner title='luxurious rooms' subtitle='deluxe rooms starting at $299'>
           <Link href='/rooms' className='btn-primary'>
             our rooms
           </Link>
@@ -37,22 +25,7 @@ function Home(props) {
 
       {/* featured rooms */}
       <Skeleton loading={!props?.featuredRooms && !props?.error} paragraph={{ rows: 5 }} active>
-        {props?.featuredRooms?.data?.rows?.length === 0 ? (
-          <Empty
-            className='mt-10'
-            description={(<span>Sorry! Any data was not found.</span>)}
-          />
-        ) : props?.error ? (
-          <Result
-            title='Failed to fetch'
-            subTitle={props?.error?.message || 'Sorry! Something went wrong. App server error'}
-            status='error'
-          />
-        ) : (
-          <FeaturedRooms
-            featuredRoom={props?.featuredRooms?.data?.rows}
-          />
-        )}
+        {props?.featuredRooms?.data?.rows?.length === 0 ? <Empty className='mt-10' description={<span>Sorry! Any data was not found.</span>} /> : props?.error ? <Result title='Failed to fetch' subTitle={props?.error?.message || 'Sorry! Something went wrong. App server error'} status='error' /> : <FeaturedRooms featuredRoom={props?.featuredRooms?.data?.rows} />}
       </Skeleton>
     </MainLayout>
   );
@@ -67,15 +40,19 @@ export async function getServerSideProps() {
     return {
       props: {
         featuredRooms,
-        error: null
-      }
+        // eslint-disable-next-line comma-dangle
+        error: null,
+        // eslint-disable-next-line comma-dangle
+      },
     };
   } catch (err) {
     return {
       props: {
         featuredRooms: null,
-        error: err?.data
-      }
+        // eslint-disable-next-line comma-dangle
+        error: err?.data,
+        // eslint-disable-next-line comma-dangle
+      },
     };
   }
 }

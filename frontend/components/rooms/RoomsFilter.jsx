@@ -1,12 +1,3 @@
-/**
- * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
- * @version v0.0.1
- *
- */
-
 import React, { useEffect, useState } from 'react';
 import Title from '../home/Title';
 
@@ -58,13 +49,7 @@ export default function RoomFilter({ ourRooms, setOurFilteredRooms }) {
         {/* select type start */}
         <div className='form-group'>
           <label htmlFor='type'>rooms type</label>
-          <select
-            className='form-control'
-            onChange={(e) => roomTypeFiltering(e.target.value)}
-            defaultValue='all'
-            name='type'
-            id='type'
-          >
+          <select className='form-control' onChange={(e) => roomTypeFiltering(e.target.value)} defaultValue='all' name='type' id='type'>
             <option value='all'>All</option>
             <option value='single'>Single</option>
             <option value='couple'>Couple</option>
@@ -77,16 +62,7 @@ export default function RoomFilter({ ourRooms, setOurFilteredRooms }) {
         {/* room price start */}
         <div className='form-group'>
           <label htmlFor='price'>started price $ 100</label>
-          <input
-            className='form-control'
-            type='range'
-            name='price'
-            id='price'
-            min={100}
-            max={1000}
-            defaultValue={1000}
-            onChange={(e) => roomPriceFiltering(e.target.value)}
-          />
+          <input className='form-control' type='range' name='price' id='price' min={100} max={1000} defaultValue={1000} onChange={(e) => roomPriceFiltering(e.target.value)} />
         </div>
         {/* room price end */}
 
@@ -94,25 +70,13 @@ export default function RoomFilter({ ourRooms, setOurFilteredRooms }) {
         <div className='form-group'>
           {/* breakfast checked */}
           <div className='single-extra'>
-            <input
-              name='breakfast'
-              type='checkbox'
-              id='breakfast'
-              checked={allowBreakfast}
-              onChange={() => setAllowBreakfast(!allowBreakfast)}
-            />
+            <input name='breakfast' type='checkbox' id='breakfast' checked={allowBreakfast} onChange={() => setAllowBreakfast(!allowBreakfast)} />
             <label htmlFor='breakfast'>breakfast</label>
           </div>
 
           {/* pets checked */}
           <div className='single-extra'>
-            <input
-              type='checkbox'
-              name='pets'
-              id='pets'
-              checked={allowPets}
-              onChange={() => setAllowPets(!allowPets)}
-            />
+            <input type='checkbox' name='pets' id='pets' checked={allowPets} onChange={() => setAllowPets(!allowPets)} />
             <label htmlFor='pets'>pets</label>
           </div>
         </div>

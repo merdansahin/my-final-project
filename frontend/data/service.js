@@ -1,12 +1,3 @@
-/**
- * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
- * @version v0.0.1
- *
- */
-
 import {
   FaBeer, FaCocktail, FaHiking, FaShuttleVan
 } from 'react-icons/fa';
@@ -15,22 +6,22 @@ const services = [
   {
     icon: <FaCocktail />,
     title: 'free cocktails',
-    info: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores est eaque error provident unde eligendi.'
+    info: 'Enjoy complimentary handcrafted cocktails served daily by our professional bartenders. Relax by the pool or at the beach with refreshing drinks included in your stay.'
   },
   {
     icon: <FaHiking />,
     title: 'endless hiking',
-    info: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores est eaque error provident unde eligendi.'
+    info: "Discover scenic hiking trails surrounded by breathtaking nature. Whether you're a beginner or an experienced hiker, endless outdoor adventures await you."
   },
   {
     icon: <FaShuttleVan />,
     title: 'free shuttle',
-    info: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores est eaque error provident unde eligendi.'
+    info: 'Take advantage of our free shuttle service providing easy access to nearby attractions, beaches, and city centers for a comfortable and stress-free stay.'
   },
   {
     icon: <FaBeer />,
     title: 'storages beer',
-    info: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores est eaque error provident unde eligendi.'
+    info: 'Enjoy a wide selection of ice-cold beers available throughout the day. Perfectly stored and always ready to refresh you after a long day.'
   }
 ];
 

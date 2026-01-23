@@ -1,18 +1,8 @@
-/**
- * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
- * @version v0.0.1
- *
- */
-
 import { Result } from 'antd';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import MainLayout from '../../../components/layout';
-import PrivateRoute from '../../../components/routes/PrivateRoute';
 import Loading from '../../../components/shared/Loading';
 import ApiService from '../../../utils/apiService';
 import { setSessionUserKeyAgainstValue } from '../../../utils/authentication';
@@ -48,28 +38,26 @@ function VerifyEmail() {
   }, [router.query.token]);
 
   return (
-    <PrivateRoute>
-      <MainLayout title='Beach Resort ― Verify Email'>
-        <div style={{ width: '400px', height: 'calc(100vh - 205px)', margin: '0 auto' }}>
-          {/* loader showing */}
-          {loading && (<Loading />)}
+    <MainLayout title='Beach Resort ― Verify Email'>
+      <div style={{ width: '400px', height: 'calc(100vh - 205px)', margin: '0 auto' }}>
+        {/* loader showing */}
+        {loading && (<Loading />)}
 
-          {/* error showing */}
-          {error && (
-            <Result
-              status='500'
-              title='Error'
-              subTitle={error}
-              extra={(
-                <Link className='btn-primary' href='/'>
-                  Back to home
-                </Link>
-              )}
-            />
-          )}
-        </div>
-      </MainLayout>
-    </PrivateRoute>
+        {/* error showing */}
+        {error && (
+          <Result
+            status='500'
+            title='Error'
+            subTitle={error}
+            extra={(
+              <Link className='btn-primary' href='/'>
+                Back to home
+              </Link>
+            )}
+          />
+        )}
+      </div>
+    </MainLayout>
   );
 }
 
